@@ -825,7 +825,7 @@ function render(){
   if (v !== lastView && lastView) prevView = lastView;
   const L = IMPACT.find(x => x.id === v), M = MODS.find(m => m.id === v);
   let html;
-  if (TOOLV[v]) html = isOpen('m1') ? TOOLV[v]() : module(MODS[0]);
+  if (TOOLV[v]) html = (isOpen('m1') || v === 'scan') ? TOOLV[v]() : module(MODS[0]);
   else if (L) html = letter(L);
   else if (M) html = module(M);
   else if (v === 'trainings') html = trainings();
