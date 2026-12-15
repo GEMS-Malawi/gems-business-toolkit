@@ -357,10 +357,10 @@ const IMPACT = [
 
 const MODS = [
   { id:'m1', n:'1', title:'Lead Yourself', letters:'Initiative', when:'For new interns', tools:['quadrant','scan','mindset'] },
-  { id:'m2', n:'2', title:'Know your customer', letters:'Customers, Attract', when:'January', soon:['Value proposition builder','Business model canvas'] },
-  { id:'m3', n:'3', title:'Show me the money', letters:'Money', when:'March', soon:['Price calculator','Raising capital explorer'] },
-  { id:'m4', n:'4', title:'Go far, go together', letters:'Partners', when:'June', soon:['Supply chain mapper'] },
-  { id:'m5', n:'5', title:'The launch', letters:'Test', when:'October', soon:['Test planner'] }
+  { id:'m2', n:'2', title:'Know your customer', letters:'Customers, Attract', soon:['Value proposition builder','Business model canvas'] },
+  { id:'m3', n:'3', title:'Show me the money', letters:'Money', soon:['Price calculator','Raising capital explorer'] },
+  { id:'m4', n:'4', title:'Go far, go together', letters:'Partners', soon:['Supply chain mapper'] },
+  { id:'m5', n:'5', title:'The launch', letters:'Test', soon:['Test planner'] }
 ];
 
 const TOOLS = {
@@ -564,7 +564,7 @@ function letter(x){
 function modCard(m, i){
   const open = isOpen(m.id);
   return `<a class="mod ${open ? '' : 'locked'}" href="#${m.id}" style="--d:${i*70}ms"><span class="n">${m.n}</span>
-    <span><b>${m.title}</b><small>${m.letters} &middot; ${m.when}</small></span>
+    <span><b>${m.title}</b><small>${m.letters}${m.when ? ' &middot; ' + m.when : ''}</small></span>
     <span class="st ${open ? 'open' : ''}">${open ? 'Open' : 'Locked'}</span></a>`;
 }
 
@@ -599,7 +599,7 @@ function module(m){
   const open = isOpen(m.id), letters = IMPACT.filter(x => x.mod === m.id), tools = toolCards(m);
   return `
   <section class="head v0">${back('trainings','Trainings')}<span class="bigL">${m.n}</span>
-    <div class="kick">Module ${m.n} &middot; ${m.when}</div><h1>${m.title}</h1>
+    <div class="kick">Module ${m.n}${m.when ? ' &middot; ' + m.when : ''}</div><h1>${m.title}</h1>
     <p style="margin:0">${letters.length ? 'Trains ' + letters.map(x => x.name).join(' and ') : 'Trains Initiative'}${m.id !== 'm1' ? ', with Initiative throughout' : ''}.</p>
   </section>
   <section class="band">
